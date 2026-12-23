@@ -1,0 +1,12 @@
+{
+  "name": "first-light",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -c \"import runpy,socketserver,sys; socketserver.TCPServer.request_queue_size=128; sys.argv[1:]=['8000','--bind','127.0.0.1']; runpy.run_module('http.server',run_name='__main__')\"",
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

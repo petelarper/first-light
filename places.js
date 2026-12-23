@@ -13,6 +13,7 @@ export const coordName = (lat, lon) => `${Math.abs(lat).toFixed(3)}° ${lat < 0 
 const place = (lat, lon, name, sub) => ({ id: `${(+lat).toFixed(5)},${(+lon).toFixed(5)}`, lat: +lat, lon: +lon, name, sub });
 
 // Photon suggests as you type and prefers places near where you are; Open-Meteo's list of towns stands in when it is not answering.
+// zoom=4 keeps that preference mild: without it "Matterhorn" finds only streets nearby.
 // Both are free: answers are kept, and main.js waits for a pause in the typing before asking
 const kept = new Map();
 // known: the only places there are, for a page that can't ask anyone
@@ -21,7 +22,7 @@ export async function search(text, near, signal, known) {
   if (known) { const w = text.toLowerCase().split(/\s+/).filter(Boolean), has = p => (p.name + ' ' + (p.sub || '')).toLowerCase(); return known.filter(p => w.every(x => has(p).includes(x))).slice(0, 12).map(p => p.id ? p : { ...p, id: `${p.lat.toFixed(5)},${p.lon.toFixed(5)}` }); }
   const key = text.trim().toLowerCase(), q = encodeURIComponent(text.trim()); if (kept.has(key)) return kept.get(key);
   const join = (...a) => [...new Set(a.filter(Boolean))].join(', '), ways = [
-    [`https://photon.komoot.io/api/?limit=8&lang=en&q=${q}${near ? `&lat=${near.lat.toFixed(2)}&lon=${near.lon.toFixed(2)}` : ''}`, j => j.features.map(f => { const o = f.properties, [lon, lat] = f.geometry.coordinates, n = o.name || join([o.housenumber, o.street].filter(Boolean).join(' ')) || text; return place(lat, lon, n, join(o.city !== n && o.city, o.county !== n && !o.city && o.county, o.state !== n && o.state, o.country)); })],
+    [`https://photon.komoot.io/api/?limit=8&lang=en&q=${q}${near ? `&lat=${near.lat.toFixed(2)}&lon=${near.lon.toFixed(2)}&zoom=4` : ''}`, j => j.features.map(f => { const o = f.properties, [lon, lat] = f.geometry.coordinates, n = o.name || join([o.housenumber, o.street].filter(Boolean).join(' ')) || text; return place(lat, lon, n, join(o.city !== n && o.city, o.county !== n && !o.city && o.county, o.state !== n && o.state, o.country)); })],
     [`https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name=${q}`, j => (j.results || []).map(r => place(r.latitude, r.longitude, r.name, join(r.admin1, r.country)))],
   ];
   let err; for (const [url, read] of ways) try {

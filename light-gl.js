@@ -47,7 +47,7 @@ vec3 flDusk(vec3 c, vec3 dir){
   c = mix(c, l*vec3(.62, .97, 1.95), .30*smoothstep(8., 45., e)*night);
   float on = smoothstep(11., 1., deg)*night; if(on <= 0.) return c;
   float toward = dot(dir.xz, flSunDir.xz)/max(length(dir.xz)*length(flSunDir.xz), 1e-4), back = smoothstep(.55, -.75, toward), top = max(-deg, 0.)*1.5 + 1.;
-  float belt = exp(-pow((e - top - 5.)/7., 2.)), low = (1. - smoothstep(top - 1.5, top + 3., e))*smoothstep(3., -.5, deg);
+  float belt = exp(-(e - top - 5.)*(e - top - 5.)/49.), low = (1. - smoothstep(top - 1.5, top + 3., e))*smoothstep(3., -.5, deg);
   c = mix(c, l*vec3(1.42, .88, 1.10), belt*back*on*.5); return mix(c, l*vec3(.68, .95, 1.45)*.88, low*back*on*.6);
 }
 // The sky without the sun's disc
