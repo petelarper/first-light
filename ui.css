@@ -1,0 +1,59 @@
+/* The one look of First Light: a screen-printed park poster at dusk. Deep spruce ground, warm paper lettering, flat ink colours,
+   and an orange that only ever means the sun. Surfaces are flat: no outlines, no gradients on controls, one soft shadow.
+   Words for the parts (game, photo mode, map): INTERFACE.md. */
+:root{color-scheme:dark;
+  --surface:#12302c;--deep:#0b211f;--float:rgba(13,37,34,.84);--raise:rgba(222,246,226,.09);--press:rgba(222,246,226,.18);--line:rgba(222,246,226,.14);
+  --ink:#fff4de;--dim:#b7cabb;--sun:#ffa03c;--shadow:0 2px 14px rgba(5,18,17,.34);
+  /* Poster inks, for pictures, badges and rewards, never for plain buttons. --gold is what you have earned */
+  --gold:#ffd481;--coral:#ef6a47;--rose:#c9566a;--dusk:#53406f;--sky:#8fc3cf;--pine:#2e6b58;--sand:#e9b98a;
+  --big:22px;--mid:16px;--small:10px;--print:6px;      /* corners: sheets, floating controls, things inside them, posters and photographs */
+  --l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--t:max(12px,env(safe-area-inset-top));--b:max(12px,env(safe-area-inset-bottom));
+  --font:'National Park',ui-rounded,'Avenir Next',system-ui,sans-serif}
+/* Type, all in the letters of routed park signs. 40 for a screen's title, 30 for the time and big figures, 22 for a sheet or a section,
+   17 for names, 16 for text, 14 dim for the second line. Nothing under 13. */
+.ui-hero{font:800 40px/1 var(--font);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.ui-figure{font:700 30px/1 var(--font);font-variant-numeric:tabular-nums}
+.ui-title{font:700 22px/1.15 var(--font);margin:0}.ui-name{font:600 17px/1.25 var(--font)}.ui-sub{font:500 14px/1.35 var(--font);color:var(--dim)}
+.ui-float{background:var(--float);border-radius:var(--mid);box-shadow:var(--shadow);color:var(--ink)}
+/* A sheet rises from the foot of the screen, over the dock. On a wide screen it is a panel at the left. */
+.ui-sheet{position:fixed;z-index:15;left:0;right:0;bottom:0;max-height:min(86%,760px);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border-radius:var(--big) var(--big) 0 0;box-shadow:0 -6px 40px rgba(5,18,17,.5);padding:0 var(--r) var(--b) var(--l);animation:ui-rise .28s cubic-bezier(.2,.8,.25,1)}
+.ui-grip{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 8px 4px;touch-action:none}.ui-grip>.ui-title{flex:1}
+.ui-body{overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:4px}.ui-body::-webkit-scrollbar{display:none}
+@keyframes ui-rise{from{transform:translateY(40px);opacity:0}}@keyframes ui-fade{from{opacity:0}}@media(prefers-reduced-motion:reduce){.ui-sheet,.ui-page,.ui-result,.ui-toast{animation:none!important}}
+/* A page fills the screen: Today, Places, Album, You. Its sections are .ui-part. On a wide screen the page keeps a readable width */
+.ui-page{overflow:auto;overscroll-behavior:contain;scrollbar-width:none;color:var(--ink);animation:ui-fade .2s}.ui-page::-webkit-scrollbar{display:none}
+.ui-part{padding:0 var(--r) 0 var(--l);margin:0 0 30px}.ui-part>.ui-head{margin-bottom:10px}
+.ui-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ui-more{min-height:44px;margin:-12px 0;padding:0 4px;border:0;background:none;color:var(--dim);font:600 15px/1 var(--font);cursor:pointer;border-radius:var(--small);flex:none}
+/* Buttons: icon (48 square), round (the same, floating over the picture), choice (a quiet patch, paper when chosen), the one paper action, the shutter */
+.ui-icon,.ui-round,.ui-choice,.ui-go{font:600 16px/1 var(--font);color:var(--ink);border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ui-icon,.ui-round{width:48px;height:48px;padding:0;background:none;border-radius:var(--mid);flex:none}:is(.ui-icon,.ui-round) svg{width:24px;height:24px}
+.ui-round{background:var(--float);border-radius:50%;box-shadow:var(--shadow)}
+.ui-choice{min-height:44px;padding:0 14px;border-radius:var(--small);background:var(--raise);font-size:15px;white-space:nowrap}
+.ui-go{min-height:52px;padding:0 22px;border-radius:26px;background:var(--ink);color:var(--deep);font-weight:700;font-size:17px}
+.ui-go.quiet{background:var(--raise);color:var(--ink)}
+:is(.ui-choice,.ui-icon,.ui-round)[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.ui-shutter{width:72px;height:72px;padding:0;border:4px solid var(--ink);border-radius:50%;background:var(--ink);background-clip:content-box;padding:4px;box-shadow:var(--shadow);cursor:pointer;flex:none;transition:padding .12s}.ui-shutter:active{padding:9px}.ui-shutter:disabled{opacity:.45}
+.ui-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 4px;text-align:left;background:none;border:0;color:var(--ink);font:500 16px/1.3 var(--font);border-radius:var(--small);cursor:pointer}
+.ui-row>.grow{flex:1;min-width:0}.ui-row>.grow>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* One of a few, side by side */
+.ui-seg{display:flex;padding:3px;border-radius:var(--mid);background:var(--raise)}.ui-seg button{flex:1;min-height:44px;padding:0 12px;border:0;border-radius:13px;background:none;color:var(--ink);font:600 15px/1 var(--font);cursor:pointer;white-space:nowrap}.ui-seg [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+/* A row that runs off the side */
+.ui-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--r)) 0 calc(-1*var(--l));padding:2px var(--r) 2px var(--l);scroll-padding:0 var(--l);overscroll-behavior-x:contain}.ui-strip::-webkit-scrollbar{display:none}.ui-strip>*{flex:none}
+/* How far along: <i class="ui-meter"><b style="width:40%"></b></i> */
+.ui-meter{display:block;height:8px;border-radius:4px;background:var(--press);overflow:hidden}.ui-meter b{display:block;height:100%;border-radius:4px;background:var(--gold)}
+.ui-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.ui-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--press)}.ui-range::-moz-range-track{height:6px;border-radius:3px;background:var(--press)}
+.ui-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--ink);box-shadow:var(--shadow)}.ui-range::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--ink)}
+/* Posters and photographs share a print's small corners. Posters are drawn by app.ui.poster() */
+.ui-print{position:relative;display:block;padding:0;border:0;border-radius:var(--print);overflow:hidden;background:var(--deep);color:var(--ink);cursor:pointer;box-shadow:0 3px 14px rgba(5,18,17,.35);text-align:left}.ui-print>:is(svg,img,canvas){display:block;width:100%;height:100%;object-fit:cover}
+/* A badge is a ranger station's ink stamp: app.ui.stamp() */
+.ui-stamp{display:block;width:108px;height:108px;color:var(--gold)}.ui-stamp.todo{color:var(--dim);opacity:.5}
+/* Something said in passing, and the middle-of-the-screen result of a shot */
+.ui-toast{position:fixed;z-index:30;left:50%;top:calc(var(--t) + 104px);translate:-50% 0;width:max-content;max-width:min(420px,calc(100% - 28px));display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--float);color:var(--ink);border-radius:var(--mid);box-shadow:var(--shadow);font:600 15px/1.3 var(--font);animation:ui-fade .2s}.ui-toast svg{width:24px;height:24px;flex:none;color:var(--gold)}
+.ui-result{position:fixed;z-index:25;inset:0;display:grid;place-items:center;padding:var(--t) var(--r) var(--b) var(--l);background:rgba(5,18,17,.62);animation:ui-fade .2s}.ui-result>div{width:min(420px,100%);max-height:100%;overflow:auto;padding:18px;background:var(--surface);color:var(--ink);border-radius:var(--big);box-shadow:var(--shadow)}
+@media(hover:hover){:is(.ui-choice,.ui-row,.ui-icon):hover:not([aria-pressed=true]),.ui-more:hover{background:var(--press)}.ui-round:hover:not([aria-pressed=true]){background:var(--surface)}.ui-go:hover{background:#fff}.ui-go.quiet:hover{background:var(--press)}}
+:is(.ui-icon,.ui-round,.ui-choice,.ui-go,.ui-row,.ui-shutter,.ui-more,.ui-print,.ui-seg button,.ui-range):focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* The rail: 48 px buttons in a column at the right, above the dock, where a thumb reaches. The shutter sits at its foot */
+.ui-rail{position:fixed;right:var(--r);display:flex;flex-direction:column;align-items:center;gap:8px}
+@media(min-width:760px),(max-height:500px){.ui-sheet{left:var(--l);right:auto;top:var(--t);bottom:auto;width:min(420px,calc(100% - var(--l) - var(--r)));max-height:calc(100% - var(--t) - var(--b));border-radius:var(--big);padding:0 16px 14px}}
+@media(min-width:760px){.ui-hero{font-size:52px}}

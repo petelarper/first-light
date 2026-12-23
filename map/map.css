@@ -1,0 +1,35 @@
+/* Layout only: colours, type and controls come from the app's ui.css */
+.flm{position:absolute;inset:0;overflow:hidden;background:#1f403a;color:var(--ink);font:500 16px/1.35 var(--font)}
+.flm [hidden]{display:none!important}
+.flm-map{position:absolute;inset:0;isolation:isolate}
+.flm-rail{position:absolute;right:var(--r);bottom:calc(var(--bottom) + 12px + var(--card,0px));display:flex;flex-direction:column;gap:8px;transition:bottom .2s}
+.flm-note{position:absolute;left:50%;top:calc(var(--top) + 8px);transform:translateX(-50%);margin:0;padding:8px 14px;font-size:14px;text-align:center;max-width:calc(100% - 32px)}
+.flm-card{position:absolute;left:var(--l);right:var(--r);bottom:calc(var(--bottom) + 12px);max-width:460px;display:flex;align-items:center;gap:8px;padding:8px}
+.flm-open{flex:1;min-width:0;min-height:52px;padding:4px 8px;text-align:left;background:none;border:0;border-radius:var(--small);color:inherit;cursor:pointer}
+.flm-open>*,.flm-grow>*{display:block}.flm-open .ui-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flm-open:focus-visible,.flm-layer:focus-visible{outline:2px solid var(--ink)}
+.flm-card .ui-go{flex:none;white-space:nowrap;padding:0 14px}
+.flm-pin{width:28px;height:38px;background:#fff4de;clip-path:path('M14 0a14 14 0 0 1 14 14c0 9.500-14 24-14 24S0 23.500 0 14A14 14 0 0 1 14 0zM14 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10z');z-index:4;cursor:grab}
+.flm-sheet{outline:none}
+.flm-sheet .ui-title{min-width:0;overflow-wrap:anywhere}
+.flm-grow{flex:1;min-width:0}.flm-when{flex:none;font:500 14px/1.3 var(--font);color:var(--ink)}
+.flm-layer{display:block;width:100%;margin:0 0 8px;padding:12px 14px;text-align:left;border:0;border-radius:var(--small);background:none;color:var(--ink);cursor:pointer}
+.flm-layer>span{display:block}.flm-layer .ui-sub{margin-top:2px}.flm-layer[aria-pressed=true]{background:var(--raise)}
+.flm-scale{height:12px;margin-top:12px;border-radius:4px;background-color:#2c5048}.flm-ticks{display:flex;justify-content:space-between;margin-top:4px}
+.flm-about{margin:0 4px 14px}
+.flm-horizon{display:block;width:100%;height:auto}.flm-horizon text{font-family:var(--font);font-weight:500}
+.flm-facts{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:14px 4px 18px}.flm-facts dt{padding-top:2px}.flm-facts dd{margin:0;font:500 16px/1.3 var(--font)}.flm-facts dd::first-letter{text-transform:uppercase}
+.flm-sheet .ui-go{width:100%}
+.flm .maplibregl-ctrl-bottom-left{left:var(--l);bottom:calc(var(--bottom) + 12px + var(--card,0px))}
+.flm .maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0;max-width:240px;background-color:var(--float);color:var(--dim);font:500 13px/1.4 var(--font)}
+.flm .maplibregl-ctrl-attrib a{color:var(--ink)}.flm .maplibregl-ctrl-attrib-button{filter:invert(1) sepia(.15);opacity:.8;background-color:transparent}
+/* What the game adds */
+.flm-pick{display:flex;gap:8px;margin:4px 0 8px}
+.flm-been{width:18px;height:18px;margin-left:6px;vertical-align:-3px;stroke-width:3}
+.flm-mark{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:var(--small);background:var(--ink);color:var(--surface)}.flm-mark svg{width:22px;height:22px}
+.flm-goal,.flm-task{color:var(--ink);background:var(--raise);border-radius:var(--small);padding:10px 12px;margin-bottom:10px}
+.flm-task{display:block;width:100%;text-align:left;border:0;color:var(--ink);cursor:pointer}.flm-task>span{display:block}
+.flm-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 4px 18px}
+.flm-shot{position:relative;flex:none;width:96px;height:72px;padding:0;border:0;border-radius:var(--small);overflow:hidden;background:var(--raise);cursor:pointer}.flm-shot img{width:100%;height:100%;object-fit:cover;display:block}.flm-shot span{position:absolute;right:4px;bottom:4px;padding:2px 6px;border-radius:6px;background:var(--float);color:var(--ink);font:600 13px/1.2 var(--font)}
+.flm-photos{border-top:1px solid var(--line);border-radius:0 0 var(--small) var(--small)}
+:is(.flm-task,.flm-shot):focus-visible{outline:2px solid var(--ink)}

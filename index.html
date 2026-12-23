@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>First Light</title>
+<meta name="description" content="Stand at real viewpoints in 3D, drag the sun through any day, and see where the light and shadows fall. A golden hour planner and photo game.">
+<meta name="theme-color" content="#80466f">
+<meta property="og:title" content="First Light">
+<meta property="og:description" content="Stand at real viewpoints in 3D, drag the sun through any day, and see where the light and shadows fall. A golden hour planner and photo game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://petelarper.github.io/first-light/">
+<meta property="og:image" content="https://petelarper.github.io/first-light/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="The view. Drag to look around, pinch to zoom, double tap the ground to go there. On a keyboard, W A S D or the arrows move, Space flies up and C comes down, Shift goes faster."></canvas>
+<div id="map"></div>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="compass" aria-hidden="true"></canvas>
+<button id="face" aria-label="Face the sun" title="Face the sun"></button>
+<div id="hud"></div>
+<header id="top">
+  <button id="home" class="ui-round" aria-label="Today" title="Today"></button>
+  <button id="place" class="ui-float" title="Places and search"><span><span id="name"></span><span id="where" role="status"></span></span></button>
+  <button id="flip" class="ui-round"></button>
+</header>
+<button id="chip" class="ui-float" hidden></button>
+<div id="stick" class="ui-float" role="application" aria-label="Move: drag to walk or fly"><i></i></div>
+<div id="rail" class="ui-rail">
+  <button id="lens" class="ui-round" title="Change lens"></button>
+  <button id="above" class="ui-round" aria-label="Fly" title="Fly" aria-pressed="false"></button>
+</div>
+<section id="dock" aria-label="Time">
+  <div id="track"><canvas id="arc" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1439" step="1" aria-label="Time of day"></div>
+  <div id="line"><button id="now" aria-haspopup="dialog" aria-expanded="false" title="The light and the sky"><span id="clock"></span><span id="say" class="ui-sub"></span></button>
+    <div class="date"><span id="dlabel" class="ui-choice" aria-hidden="true"></span><input id="date" type="date" aria-label="Date"></div>
+    <button id="play" class="ui-icon" aria-label="Play the day"></button></div>
+</section>
+<div id="day" class="ui-sheet" role="dialog" aria-label="Light and sky" hidden>
+  <div class="ui-grip"><h2 class="ui-title" id="dtitle"></h2><div class="step"><button class="ui-icon" id="prev" aria-label="Day before"></button><button class="ui-icon" id="next" aria-label="Day after"></button><button class="ui-icon" data-shut aria-label="Close"></button></div></div>
+  <div class="ui-body"><p id="guess" hidden><b></b><span></span> <a id="credit"></a></p>
+  <div id="marks"></div>
+  <h3>Sky</h3><div id="skies" role="group" aria-label="Sky"></div>
+  <h3><label for="haze">Haze</label></h3><input id="haze" class="ui-range" type="range" min="0" max="1" step="0.01" value="0.3"><div class="ends ui-sub"><span>Crisp</span><span>Heavy</span></div>
+  <p id="note" class="ui-sub"></p></div>
+</div>
+<main id="hub" hidden><div id="pages"></div><nav id="tabs" aria-label="Pages"></nav></main>
+<div id="load"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#80466f" d="M0 0h400v800H0z"/><g><circle cx="200" cy="500" r="430" fill="#a94f62"/><circle cx="200" cy="500" r="330" fill="#c95a5a"/><circle cx="200" cy="500" r="236" fill="#ec8350"/><circle cx="200" cy="500" r="154" fill="#f6b066"/><circle cx="200" cy="500" r="92" fill="#fbd58b"/><circle cx="200" cy="500" r="44" fill="#fff3d6"/></g><path fill="#8d4a68" d="M-200 520c70-24 110-10 170-34 50-20 90-2 130 4 40 4 60-30 104-28 50 2 70 34 116 26 60-10 90-40 150-22 60 16 90 10 130 24v310h-800z"/><path fill="#5a3a63" d="M-200 566c90-20 160 14 240-8 70-18 120 20 190 4 70-18 120-22 190 6 60 10 120-10 180 4v228h-800z"/><path fill="#12302c" d="M-200 640c110-40 210 8 320-18 100-22 190 26 290 2 70-12 130 6 190 12v164h-800z"/></svg><div><h1 class="ui-hero">First Light</h1><p id="lmsg" role="status">Raising the hills</p><span id="bar"><i></i></span></div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

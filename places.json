@@ -1,0 +1,250 @@
+[
+ {
+  "id": "carter-overlook",
+  "name": "Carter Overlook",
+  "sub": "Above Charlottesville, facing the Blue Ridge",
+  "zone": "America/New_York",
+  "az": 290.0,
+  "pitch": -3,
+  "rock": 0.25,
+  "best": "evening",
+  "lat": 38.00243,
+  "lon": -78.47366
+ },
+ {
+  "id": "crozet",
+  "name": "Crozet",
+  "sub": "King Family Vineyards, below the Blue Ridge",
+  "zone": "America/New_York",
+  "az": 290.0,
+  "pitch": 2,
+  "rock": 0.0,
+  "best": "evening",
+  "lat": 38.062224,
+  "lon": -78.728561
+ },
+ {
+  "id": "humpback-rocks",
+  "name": "Humpback Rocks",
+  "sub": "Blue Ridge Parkway, south of Afton",
+  "zone": "America/New_York",
+  "az": 290.0,
+  "pitch": -3,
+  "rock": 1.0,
+  "best": "evening",
+  "lat": 37.9612,
+  "lon": -78.9006
+ },
+ {
+  "id": "rockfish-valley",
+  "name": "Rockfish Valley",
+  "sub": "Blue Ridge Parkway near Afton, for sunrise",
+  "zone": "America/New_York",
+  "az": 95.0,
+  "pitch": -3,
+  "rock": 0.15,
+  "best": "morning",
+  "lat": 38.01823,
+  "lon": -78.87169
+ },
+ {
+  "id": "ravens-roost",
+  "name": "Ravens Roost",
+  "sub": "Blue Ridge Parkway, west of Crozet",
+  "zone": "America/New_York",
+  "rock": 1,
+  "best": "evening",
+  "lat": 37.93376,
+  "lon": -78.95274
+ },
+ {
+  "id": "hawk-hill",
+  "name": "Hawk Hill",
+  "sub": "Marin Headlands, above the Golden Gate",
+  "lat": 37.82595,
+  "lon": -122.49955,
+  "az": 106,
+  "pitch": -3,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "battery-spencer",
+  "name": "Battery Spencer",
+  "sub": "At the north end of the Golden Gate Bridge",
+  "lat": 37.8274,
+  "lon": -122.4816,
+  "az": 150,
+  "pitch": -3,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "twin-peaks",
+  "name": "Twin Peaks",
+  "sub": "San Francisco, over the whole city",
+  "lat": 37.75505,
+  "lon": -122.4464,
+  "az": 52,
+  "pitch": -3,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "alamo-square",
+  "name": "Alamo Square",
+  "sub": "San Francisco, painted houses",
+  "lat": 37.7758,
+  "lon": -122.4336,
+  "az": 54,
+  "pitch": 2,
+  "best": "evening",
+  "hold": true,
+  "lead": 72
+ },
+ {
+  "id": "bernal-heights",
+  "name": "Bernal Heights",
+  "sub": "San Francisco, a hilltop by the Mission",
+  "lat": 37.74325,
+  "lon": -122.41518,
+  "az": 350,
+  "pitch": -1,
+  "best": "evening"
+ },
+ {
+  "id": "lands-end",
+  "name": "Lands End",
+  "sub": "San Francisco, facing the ocean",
+  "lat": 37.78656,
+  "lon": -122.50441,
+  "az": 265,
+  "pitch": 0,
+  "best": "evening"
+ },
+ {
+  "id": "mount-tamalpais",
+  "name": "Mount Tamalpais",
+  "sub": "East Peak, over the bay",
+  "lat": 37.92819,
+  "lon": -122.57752,
+  "az": 165,
+  "pitch": -4,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "grizzly-peak",
+  "name": "Grizzly Peak",
+  "sub": "Berkeley Hills, across the bay to the city",
+  "lat": 37.88191,
+  "lon": -122.23359,
+  "az": 250,
+  "pitch": -3,
+  "best": "evening"
+ },
+ {
+  "id": "muir-beach-overlook",
+  "name": "Muir Beach Overlook",
+  "sub": "Highway 1, high over the ocean",
+  "lat": 37.86189,
+  "lon": -122.58619,
+  "az": 235,
+  "pitch": -2,
+  "best": "evening"
+ },
+ {
+  "id": "chimney-rock",
+  "name": "Chimney Rock",
+  "sub": "Point Reyes, above Drakes Bay",
+  "lat": 37.9904,
+  "lon": -122.96587,
+  "az": 240,
+  "pitch": -1,
+  "best": "evening"
+ },
+ {
+  "id": "mount-diablo",
+  "name": "Mount Diablo",
+  "sub": "Summit, for sunrise over the valley",
+  "lat": 37.88171,
+  "lon": -121.91415,
+  "az": 110,
+  "pitch": -3,
+  "best": "morning"
+ },
+ {
+  "id": "tunnel-view",
+  "name": "Tunnel View",
+  "sub": "Yosemite Valley, El Capitan to Half Dome",
+  "lat": 37.71466,
+  "lon": -119.67891,
+  "az": 72,
+  "pitch": 1,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "glacier-point",
+  "name": "Glacier Point",
+  "sub": "Yosemite, across to Half Dome",
+  "lat": 37.73033,
+  "lon": -119.57288,
+  "az": 62,
+  "pitch": -3,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "mather-point",
+  "name": "Mather Point",
+  "sub": "Grand Canyon, South Rim",
+  "lat": 36.06177,
+  "lon": -112.10779,
+  "az": 20,
+  "pitch": -5,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "desert-view",
+  "name": "Desert View",
+  "sub": "Grand Canyon, eastern end",
+  "lat": 36.04407,
+  "lon": -111.82629,
+  "az": 310,
+  "pitch": -5,
+  "best": "evening",
+  "hold": true
+ },
+ {
+  "id": "kuwohi",
+  "name": "Kuwohi",
+  "sub": "Great Smokies, the highest summit",
+  "lat": 35.56201,
+  "lon": -83.49877,
+  "az": 250,
+  "pitch": -2,
+  "best": "evening"
+ },
+ {
+  "id": "newfound-gap",
+  "name": "Newfound Gap",
+  "sub": "Great Smokies, on the state line",
+  "lat": 35.6106,
+  "lon": -83.42693,
+  "az": 130,
+  "pitch": -2,
+  "best": "morning"
+ },
+ {
+  "id": "stony-man",
+  "name": "Stony Man",
+  "sub": "Shenandoah, over the valley",
+  "lat": 38.59845,
+  "lon": -78.37353,
+  "az": 270,
+  "pitch": -3,
+  "best": "evening"
+ }
+]

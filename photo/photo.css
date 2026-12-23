@@ -1,0 +1,26 @@
+/* Photo mode. Colours, type and buttons come from ui.css */
+#camera{position:fixed;inset:0;--foot:216px;--side:0px;pointer-events:none;color:var(--ink);font:500 16px/1.3 var(--font);-webkit-user-select:none;user-select:none}#camera[hidden]{display:none}
+body.shooting{background:var(--deep)}
+#camera :is(button,input,.ph-panel){pointer-events:auto}
+.ph-top{position:absolute;left:var(--l);right:calc(var(--r) + var(--side));top:var(--t);height:48px;display:flex;align-items:center;gap:10px;z-index:2}
+.ph-top p{flex:1;margin:0;min-width:0;text-align:center;font:600 15px/1.25 var(--font);color:var(--ink);opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ph-top p.ready{opacity:1;color:var(--gold)}
+.ph-frame{position:absolute;overflow:hidden}
+.ph-frame i{position:absolute;background:rgba(255,255,255,.2)}
+.ph-aim{position:absolute;width:64px;height:64px;margin:-32px;border:1.5px solid var(--ink);border-radius:8px;opacity:0;transition:opacity .5s .9s;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}.ph-aim.on{opacity:1;transition:none}.ph-aim.held{opacity:.65}
+.ph-blink{position:absolute;inset:0;background:#000;opacity:0}.ph-blink.on{animation:ph-blink .26s}@keyframes ph-blink{0%,55%{opacity:1}100%{opacity:0}}
+.ph-panel{position:absolute;left:0;right:0;bottom:0;min-height:var(--foot);padding:10px 0 var(--b);background:var(--deep);display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.ph-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px var(--r) 3px var(--l);flex:none}.ph-row::-webkit-scrollbar{display:none}
+.ph-row .ui-choice{flex:1 0 auto;min-width:50px;min-height:48px;padding:0 9px;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}.ph-row .ui-choice small{font:500 13px/1 var(--font);opacity:.78}
+.ph-dial{position:relative;height:62px;margin:0 var(--r) 0 var(--l);flex:none}.ph-dial canvas{position:absolute;left:0;top:0;width:100%;height:40px}.ph-dial input{position:absolute;left:0;top:-4px;width:100%;height:48px;margin:0;opacity:0;cursor:pointer;touch-action:none}.ph-dial:focus-within canvas{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+.ph-pick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ph-pick::-webkit-scrollbar{display:none}.ph-pick .ui-choice{flex:none}
+.ph-say{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 14px/1.2 var(--font);color:var(--dim)}
+.ph-foot{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;padding:0 calc(var(--r) + 6px) 0 calc(var(--l) + 6px);flex:none}.ph-foot>:last-child{justify-self:end}
+.ph-last{width:52px;height:52px}.ph-last:not(:has(img)){visibility:hidden}
+.ph-shut{position:relative;width:72px;height:72px}.ph-shut::after{content:'';position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--gold) calc(var(--done,0)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+#camera.busy :is(.ph-row,.ph-dial,.ph-top){opacity:.35;pointer-events:none}#camera.busy :is(.ph-row,.ph-dial,.ph-top) *{pointer-events:none}
+.ph-review{position:fixed;inset:0;z-index:20;background:var(--deep);display:flex;flex-direction:column;align-items:center;gap:14px;padding:var(--t) var(--r) var(--b) var(--l);pointer-events:auto;color:var(--ink)}
+.ph-review .pic{flex:1;min-height:0;width:100%;position:relative}.ph-review img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+.ph-review p{margin:0;text-align:center}.ph-review .go{display:flex;gap:10px;width:100%;max-width:420px}.ph-review .go>*{flex:1}
+@media(min-width:760px),(max-height:500px){#camera{--side:300px;--foot:100%}.ph-panel{left:auto;top:0;width:300px;padding-top:var(--t);justify-content:center;gap:18px}.ph-row{flex-wrap:wrap;padding:3px 14px}.ph-row .ui-choice{flex:1 0 76px}.ph-dial{margin:0 14px}.ph-pick{flex-wrap:wrap}.ph-dial.pick{height:auto;padding-bottom:26px}}
+@media(max-height:500px){.ph-review{gap:8px}.ph-review br{display:none}.ph-review .ui-sub{margin-left:10px}.ph-panel{gap:6px;padding-bottom:6px}.ph-row{flex-wrap:nowrap}.ph-row .ui-choice{flex:none}}
+@media(prefers-reduced-motion:reduce){.ph-blink.on{animation:none}}
