@@ -6,7 +6,7 @@ import { zoneAt } from './places.js';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), RISE = '<svg class="rise" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 46V26c40-14 74 2 118-8 46-10 66-18 104-12 40 6 58 20 98 14 34-5 52-12 80-6v32z"/></svg>';
 
 export async function startPages(app, { sheet, size, wide, units, tall }) {
-const { Sun } = app, S = app.s, LINES = await fetch('skylines.json').then(r => r.ok ? r.json() : {}, () => ({})), pages = new Map(), parts = { today: [], you: [], place: [] };
+const { Sun } = app, S = app.s, LINES = await fetch('skylines.json').then(r => r.ok ? r.json() : {}).catch(() => ({})), pages = new Map(), parts = { today: [], you: [], place: [] };
 const saved = app.store('saved'), been = app.store('visited'), keyOf = p => p.id || `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`, zones = {}, zoneOf = p => p.zone || (zones[keyOf(p)] ??= zoneAt(p.lat, p.lon));
 const slim = p => ({ id: keyOf(p), lat: p.lat, lon: p.lon, name: p.name, sub: p.sub, az: p.az, best: p.best });
 
@@ -29,7 +29,9 @@ function coming(p) {
   if (a(f.gold)) return { day, min: f.set - 25, head: `Sunset in ${span(f.set - m)}`, line: `At ${clock(f.set)}, in the ${wordOf(f.setAz)}. Golden light from ${clock(f.gold)}.` };
   if (a(f.set)) return { day, min: m, now: true, head: `Golden now, sunset in ${span(f.set - m)}`, line: `At ${clock(f.set)}, in the ${wordOf(f.setAz)}.` };
   if (a(f.dusk)) return { day, min: m, now: true, head: `Dusk for ${span(f.dusk - m)} more`, line: `The sun went down at ${clock(f.set)}. Last light is at ${clock(f.dusk)}.` };
-  const d2 = nextDay(day), g = facts(p, d2); return { day: d2, min: g.rise + 12, head: `First light in ${span(g.dawn + 1440 - m)}`, line: `Sunrise tomorrow at ${clock(g.rise)}, in the ${wordOf(g.riseAz)}.` };
+  const d2 = nextDay(day), g = facts(p, d2);
+  if (g.rise === null) return { day: d2, head: 'No sunrise here tomorrow', line: 'The sun stays on one side of the horizon.', min: g.noon };
+  return { day: d2, min: g.rise + 12, head: `First light in ${span((g.dawn ?? g.rise) + 1440 - m)}`, line: `Sunrise tomorrow at ${clock(g.rise)}, in the ${wordOf(g.riseAz)}.` };
 }
 // Minutes until a place is at its best: its golden evening, or its sunrise
 function wait(p) { const z = zoneOf(p), now = new Date(), day = Sun.dayOf(now, z), m = Sun.minutesOf(now, z, day), am = p.best === 'morning', at = f => am ? [f.rise, f.goldEnd] : [f.gold, f.set]; let [a, b] = at(facts(p, day)); if (a === null) return null; if (m < b) return { in: a - m, at: a }; [a] = at(facts(p, nextDay(day))); return a === null ? null : { in: a + 1440 - m, at: a }; }
